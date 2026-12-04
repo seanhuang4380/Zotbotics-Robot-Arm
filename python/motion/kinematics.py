@@ -1,9 +1,8 @@
-"""Forward and inverse kinematics for the 5-DOF arm. Lengths in mm, angles in degrees.
+"""Forward and inverse kinematics. Lengths in mm, angles in degrees.
 
-Joint order everywhere: [base, shoulder, elbow, wrist_pitch, wrist_roll] (see config.py for conventions).
+Joint order everywhere: [base, shoulder, elbow, wrist_pitch, wrist_roll]).
 """
 import numpy as np
-
 import config
 
 L1 = config.UPPER_ARM_LENGTH
@@ -47,7 +46,7 @@ def inverse_kinematics(x, y, z, pitch=None, roll=0.0):
 
     base = np.arctan2(y, x)
 
-    # Reduce to a 2D problem in the arm's vertical plane
+    # reduce to 2d vertical plane
     r = np.hypot(x, y)
     h = z - config.BASE_HEIGHT
 
@@ -56,7 +55,7 @@ def inverse_kinematics(x, y, z, pitch=None, roll=0.0):
     wr = r - L3 * np.cos(phi)
     wh = h - L3 * np.sin(phi)
 
-    # Law of cosines on the shoulder-elbow-wrist triangle
+    # Law of cosines for shoulder-elbow-wrist triangle
     cos_elbow = (wr**2 + wh**2 - L1**2 - L2**2) / (2 * L1 * L2)
     if abs(cos_elbow) > 1:
         raise ValueError(f"Target ({x}, {y}, {z}) is out of reach")
